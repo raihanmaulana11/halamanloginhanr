@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,15 +7,16 @@
     <title>Login Adventure</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <div class="login-container">
 
-        <div class="login-box" id="loginBox">
+        <div class="login-box">
 
-            <button type="button" class="close-btn"
-            onclick="tutupLogin()">×</button>
+            <!-- Tombol Close -->
+            <button class="close-btn" onclick="kembali()">
+                &times;
+            </button>
 
             <h1>WELCOME</h1>
             <p class="subtitle">Selamat datang kembali</p>
@@ -23,14 +25,20 @@
 
                 <div class="input-group">
                     <label>Username</label>
-                    <input type="text" id="username"
-                    placeholder="Masukkan username" required>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Masukkan username"
+                        required>
                 </div>
 
                 <div class="input-group">
                     <label>Password</label>
-                    <input type="password" id="password"
-                    placeholder="Masukkan password" required>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        required>
                 </div>
 
                 <p id="error"></p>
@@ -47,10 +55,6 @@
 
         </div>
 
-        <button id="bukaLogin" onclick="bukaLogin()">
-            Buka Login
-        </button>
-
     </div>
 
     <script>
@@ -60,17 +64,20 @@
 
             e.preventDefault();
 
-            const user = document.getElementById("username").value;
-            const pass = document.getElementById("password").value;
-            const error = document.getElementById("error");
+            const username =
+                document.getElementById("username").value;
 
-            // Username dan password
-            if (user === "admin" && pass === "12345") {
+            const password =
+                document.getElementById("password").value;
+
+            const error =
+                document.getElementById("error");
+
+            if (username === "admin" && password === "12345") {
 
                 error.style.color = "#9AFFB0";
-                error.textContent = "Login berhasil! Mengalihkan...";
+                error.textContent = "Login berhasil!";
 
-                // Masuk ke halaman CV dan surat lamaran
                 setTimeout(function() {
                     window.location.href =
                     "https://raihanmaulana11.github.io/Raihan-M-CV-dan-Pekerjaan-/";
@@ -85,16 +92,14 @@
             }
         });
 
-        // Menutup kotak login
-        function tutupLogin() {
-            document.getElementById("loginBox").style.display = "none";
-            document.getElementById("bukaLogin").style.display = "block";
-        }
-
-        // Membuka kembali kotak login
-        function bukaLogin() {
-            document.getElementById("loginBox").style.display = "block";
-            document.getElementById("bukaLogin").style.display = "none";
+        // Tombol X
+        function kembali() {
+            // Sementara kembali ke halaman sebelumnya
+            if (document.referrer) {
+                window.location.href = document.referrer;
+            } else {
+                alert("Halaman utama belum tersedia.");
+            }
         }
     </script>
 
