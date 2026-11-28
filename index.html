@@ -3,18 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Adventure</title>
+    <title>Login Adventure</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="login-container">
-        <div class="login-box">
+
+        <div class="login-box" id="loginBox">
+
+            <button type="button" class="close-btn"
+            onclick="tutupLogin()">×</button>
 
             <h1>WELCOME</h1>
             <p class="subtitle">Selamat datang kembali</p>
 
             <form id="loginForm">
+
                 <div class="input-group">
                     <label>Username</label>
                     <input type="text" id="username"
@@ -29,18 +35,29 @@
 
                 <p id="error"></p>
 
-                <button type="submit">LOGIN</button>
+                <button type="submit" class="login-btn">
+                    LOGIN
+                </button>
+
             </form>
 
-            <p class="footer">Explore • Discover • Adventure</p>
+            <p class="footer">
+                Explore • Discover • Adventure
+            </p>
 
         </div>
+
+        <button id="bukaLogin" onclick="bukaLogin()">
+            Buka Login
+        </button>
+
     </div>
 
     <script>
-        const form = document.getElementById("loginForm");
+        // Proses login
+        document.getElementById("loginForm")
+        .addEventListener("submit", function(e) {
 
-        form.addEventListener("submit", function(e) {
             e.preventDefault();
 
             const user = document.getElementById("username").value;
@@ -49,13 +66,36 @@
 
             // Username dan password
             if (user === "admin" && pass === "12345") {
+
                 error.style.color = "#9AFFB0";
-                error.textContent = "Login berhasil!";
+                error.textContent = "Login berhasil! Mengalihkan...";
+
+                // Masuk ke halaman CV dan surat lamaran
+                setTimeout(function() {
+                    window.location.href =
+                    "https://raihanmaulana11.github.io/Raihan-M-CV-dan-Pekerjaan-/";
+                }, 700);
+
             } else {
+
                 error.style.color = "#FF9999";
-                error.textContent = "Username atau password salah!";
+                error.textContent =
+                "Username atau password salah!";
+
             }
         });
+
+        // Menutup kotak login
+        function tutupLogin() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("bukaLogin").style.display = "block";
+        }
+
+        // Membuka kembali kotak login
+        function bukaLogin() {
+            document.getElementById("loginBox").style.display = "block";
+            document.getElementById("bukaLogin").style.display = "none";
+        }
     </script>
 
 </body>
