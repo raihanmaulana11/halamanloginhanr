@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -9,8 +10,10 @@ body {
     min-height: 100vh;
 
     background:
-        linear-gradient(rgba(10,20,35,0.35),
-        rgba(10,20,35,0.55)),
+        linear-gradient(
+            rgba(10,20,35,0.35),
+            rgba(10,20,35,0.55)
+        ),
         url("1000030225.jpg");
 
     background-size: cover;
@@ -29,17 +32,47 @@ body {
 }
 
 .login-box {
-    background: rgba(20, 35, 52, 0.70);
+    position: relative;
+
+    background: rgba(20,35,52,0.75);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 
     border: 1px solid rgba(255,255,255,0.35);
     border-radius: 20px;
 
-    padding: 35px 28px;
+    padding: 45px 28px 30px;
     color: white;
 
     box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+/* Tombol X pojok kanan atas */
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.15);
+    color: white;
+
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: #e74c3c;
 }
 
 h1 {
@@ -69,11 +102,13 @@ h1 {
 .input-group input {
     width: 100%;
     padding: 13px;
+
     border-radius: 9px;
     border: 1px solid rgba(255,255,255,0.3);
-    outline: none;
 
+    outline: none;
     background: rgba(255,255,255,0.13);
+
     color: white;
     font-size: 14px;
 }
@@ -86,9 +121,10 @@ h1 {
     border-color: #dce7f0;
 }
 
-button {
+.login-btn {
     width: 100%;
     padding: 14px;
+
     border: none;
     border-radius: 9px;
 
@@ -97,11 +133,12 @@ button {
 
     font-size: 15px;
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.3s;
 }
 
-button:hover {
+.login-btn:hover {
     background: white;
     transform: translateY(-2px);
 }
@@ -122,6 +159,7 @@ button:hover {
 
 @media (max-width: 480px) {
     .login-box {
-        padding: 30px 22px;
+        padding: 45px 22px 30px;
     }
-}
+    }
+
