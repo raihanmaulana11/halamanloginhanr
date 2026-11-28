@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+
+            <h1>WELCOME</h1>
+            <p class="subtitle">Selamat datang kembali</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username"
+                    placeholder="Masukkan username" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password"
+                    placeholder="Masukkan password" required>
+                </div>
+
+                <p id="error"></p>
+
+                <button type="submit">LOGIN</button>
+            </form>
+
+            <p class="footer">Explore • Discover • Adventure</p>
+
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+            const error = document.getElementById("error");
+
+            // Username dan password
+            if (user === "admin" && pass === "12345") {
+                error.style.color = "#9AFFB0";
+                error.textContent = "Login berhasil!";
+            } else {
+                error.style.color = "#FF9999";
+                error.textContent = "Username atau password salah!";
+            }
+        });
+    </script>
+
+</body>
+</html>
